@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipó City - Roupas, Calçados e Acessórios</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Cores Extraídas Diretamente do Logotipo */
+        :root {
+            --amarelo-logo: #F2BA22;     /* Amarelo vibrante do fundo */
+            --vermelho-pino: #D62828;    /* Vermelho do marcador de localização */
+            --preto-fundo: #1E1E1E;      /* Escuro sofisticado para contraste */
+            --texto-escuro: #2B2B2B;
+            --cinza-claro: #F5F5F7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: white;
+            color: var(--texto-escuro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Banner de Promoção Superior */
+        .topo-alerta {
+            background-color: var(--preto-fundo);
+            color: var(--amarelo-logo);
+            text-align: center;
+            padding: 8px 15px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Cabeçalho Fixo */
+        header {
+            background-color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 70px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Ícone do pino do logo */
+        .pino-icone {
+            width: 24px;
+            height: 24px;
+            background-color: var(--vermelho-pino);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            display: inline-block;
+            position: relative;
+        }
+        .pino-icone::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: white;
+            position: absolute;
+            border-radius: 50%;
+            top: 7px;
+            left: 7px;
+        }
+
+        .logo-texto {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            color: var(--preto-fundo);
+        }
+        .logo-texto span {
+            color: var(--vermelho-pino);
+        }
+
+        /* Menu de Navegação - Desktop */
+        .botoes-menu {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Botões Estilizados */
+        .btn-whatsapp, .btn-autoatendimento {
+            text-decoration: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--vermelho-pino);
+            color: white;
+            box-shadow: 0 4px 10px rgba(214, 40, 40, 0.2);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #b31d1d;
+            transform: translateY(-2px);
+        }
+
+        .btn-autoatendimento {
+            background-color: var(--preto-fundo);
+            color: white;
+            border: 2px solid var(--amarelo-logo);
+        }
+
+        .btn-autoatendimento:hover {
+            background-color: var(--amarelo-logo);
+            color: var(--preto-fundo);
+            transform: translateY(-2px);
+        }
+
+        /* Ícone do Menu Hambúrguer (Escondido no Desktop) */
+        .menu-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 5px;
+            z-index: 1100;
+        }
+
+        .menu-hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: var(--preto-fundo);
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Animação do Menu Ativo */
+        .menu-hamburger.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        .menu-hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-hamburger.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        /* Banner Principal (Hero) */
+        .hero {
+            background: linear-gradient(135deg, var(--amarelo-logo) 0%, #fcd45c 100%);
+            padding: 6rem 8%;
+            text-align: center;
+            color: var(--preto-fundo);
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3.8rem;
+            margin-bottom: 0.8rem;
+            color: #000;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 600;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+            opacity: 0.9;
+        }
+
+        /* Grid de Categorias */
+        .secao {
+            padding: 5rem 8%;
+            text-align: center;
+        }
+
+        .secao h2 {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card-categoria {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-categoria:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .img-cat {
+            height: 380px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .info-cat {
+            padding: 2rem 1.5rem;
+            border-top: 5px solid var(--amarelo-logo);
+        }
+
+        .info-cat h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        /* Seção Instagram Call to Action */
+        .instagram-cta {
+            background-color: var(--cinza-claro);
+            padding: 5rem 8%;
+            text-align: center;
+        }
+
+        .instagram-cta h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .instagram-cta p {
+            max-width: 650px;
+            margin: 0 auto 2.5rem auto;
+            font-size: 1.15rem;
+            color: #555;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--preto-fundo);
+            color: white;
+            padding: 4rem 8%;
+            text-align: center;
+            border-top: 6px solid var(--amarelo-logo);
+        }
+
+        .info-rodape h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.2rem;
+            color: var(--amarelo-logo);
+            margin-bottom: 1.2rem;
+        }
+
+        .info-rodape p {
+            margin: 0.8rem 0;
+            opacity: 0.85;
+            font-size: 1.05rem;
+        }
+
+        .instagram-link {
+            color: var(--amarelo-logo);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Janela de Conversa Fullscreen */
+        .modal-chat {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: white;
+            z-index: 10000;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background-color: var(--preto-fundo);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1rem;
+            border-bottom: 3px solid var(--amarelo-logo);
+        }
+
+        .btn-fechar-chat {
+            background: none;
+            border: none;
+            color: var(--amarelo-logo);
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-chat iframe {
+            width: 100%;
+            height: calc(100% - 60px);
+            border: none;
+        }
+
+        /* ========================================================
+           MEDIA QUERY - TOTALMENTE RESPONSIVO (MOBILE FIRST OS DETALHES)
+        =========================================================== */
+        @media (max-width: 850px) {
+            /* Ativa o Hambúrguer */
+            .menu-hamburger {
+                display: flex;
+            }
+
+            /* Transforma os botões normais em um painel Lateral Deslizante */
+            .botoes-menu {
+                position: fixed;
+                top: 0;
+                right: -100%; /* Escondido para a direita */
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background-color: white;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+                flex-direction: column;
+                justify-content: center;
+                gap: 20px;
+                padding: 2rem;
+                z-index: 1050;
+                border-left: 4px solid var(--amarelo-logo);
+            }
+
+            /* Classe disparada pelo JS para mostrar o menu */
+            .botoes-menu.open {
+                right: 0;
+            }
+
+            /* Botões adaptados para toque mobile */
+            .btn-whatsapp, .btn-autoatendimento {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+                font-size: 1rem;
+            }
+
+            /* Otimizações Textuais Gerais no Mobile */
+            .hero {
+                padding: 4rem 6% 5rem 6%;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+                margin-bottom: 1rem;
+            }
+            .hero p {
+                font-size: 1.05rem;
+                margin-bottom: 2rem;
+            }
+
+            .secao {
+                padding: 4rem 6%;
+            }
+            .secao h2, .instagram-cta h2 {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            .grid-produtos {
+                grid-template-columns: 1fr; /* Força uma coluna única impecável */
+                gap: 2rem;
+            }
+
+            .img-cat {
+                height: 320px; /* Reduz altura da foto para não alongar muito o scroll */
+            }
+
+            .instagram-cta {
+                padding: 4rem 6%;
+            }
+            .instagram-cta p {
+                font-size: 1rem;
+            }
+
+            footer {
+                padding: 3.5rem 6%;
+            }
+            .info-rodape h3 {
+                font-size: 1.9rem;
+            }
+            .info-rodape p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topo-alerta">
+        🔥 PROMOÇÕES DIÁRIAS NOS STORIES! ACOMPANHE TODO DIA!
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <div class="pino-icone"></div>
+            <div class="logo-texto">Cipó<span>City</span></div>
+        </div>
+
+        <button class="menu-hamburger" onclick="toggleMenu()" aria-label="Abrir Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="botoes-menu" id="menuNavegacao">
+            <button onclick="toggleChat()" class="btn-autoatendimento">
+                🤖 Autoatendimento
+            </button>
+            <a href="https://wa.me/5511953107304" target="_blank" class="btn-whatsapp">
+                💬 WhatsApp
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>A Loja da Família!</h1>
+        <p>Encontre aqui as melhores opções em roupas, calçados e acessórios para você e para quem você ama.</p>
+        <a href="#produtos" class="btn-whatsapp" style="background-color: var(--preto-fundo); box-shadow: none; display: inline-flex; margin: 0 auto; max-width: 200px;">Ver Coleções</a>
+    </section>
+
+    <section id="produtos" class="secao">
+        <h2>O que preparamos para você</h2>
+        <div class="grid-produtos">
+            
+            <div class="card-categoria">
+                <div class="img-cat" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="info-cat">
+                    <h3>Moda Completa</h3>
+                    <p style="color: #666; font-size: 0.95rem;">Peças masculinas e femininas para todas as estações.</p>
+                </div>
+            </div>
+
+            <div class="card-categoria">
+                <div class="img-cat" style="background-image: url('https://scontent-gru1-1.cdninstagram.com/v/t51.82787-15/560555439_18057494213541602_6970129205689895325_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=104&ig_cache_key=MzA4MDI0NjY3NzUzODA2MDI1MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExNzAuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=EV1DLFYjvasQ7kNvwEaaghw&_nc_oc=AdoPaqHmzGXWZRD0Qesq1kklz2uUOe0jqkVfMGzuYag9Vugb3bYE2SJSD3MnPmZc2gxEF5vriq5Vdxd9T8tzvS_0&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-gru1-1.cdninstagram.com&_nc_gid=k9eEc4v8njgxJo0lCq9jnA&_nc_ss=7a22e&oh=00_Af_B-vwmK_1o8iUG2iSZ2TO0INKJaiC8iGIvyN7yOBbw6Q&oe=6A37C0B1');"></div>
+                <div class="info-cat">
+                    <h3>Calçados</h3>
+                    <p style="color: #666; font-size: 0.95rem;">Do básico ao estilo: conforto garantido para toda a família.</p>
+                </div>
+            </div>
+
+            <div class="card-categoria">
+                <div class="img-cat" style="background-image: url('https://scontent-gru2-2.cdninstagram.com/v/t39.30808-6/469654521_18473830522043772_4802528091156946358_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=102&ig_cache_key=MzM5NjIxNjA0NzM1NzYyNDk1Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExNTIuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=Wa39qkDoiDcQ7kNvwEr9arn&_nc_oc=Adrvju1cko93_NqSTNt0c6IwBh4uWkF3n6Bd6qtIyW2ibiddwJHgAJtoShAlgiFwQIBfngvQZfkJ031pkkVAsWsP&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-gru2-2.cdninstagram.com&_nc_gid=4auIJBNvnI-YB0hSjRZFDw&_nc_ss=7a22e&oh=00_Af8MxgJYFb4Jf-DXj69zrb7dd2fXuuRQYSqkJZsR3FFDCQ&oe=6A37A560');"></div>
+                <div class="info-cat">
+                    <h3>Acessórios</h3>
+                    <p style="color: #666; font-size: 0.95rem;">Bolsas, cintos e os detalhes que transformam qualquer look.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="instagram-cta">
+        <h2>Viu novidade nos nossos Stories?</h2>
+        <p>Postamos achados e promoções relâmpago todos os dias no nosso perfil. Não perca tempo: viu, gostou, chamou a gente no WhatsApp para garantir!</p>
+        <button onclick="toggleChat()" class="btn-whatsapp" style="display: inline-flex; margin: 0 auto; border: none; cursor: pointer;">
+            Tirar dúvidas com o Assistente
+        </button>
+    </section>
+
+    <footer>
+        <div class="info-rodape">
+            <h3>Cipó City</h3>
+            <p>📍 Av. Sesefredo Klein Doll, 471 - Cipó, Embu-Guaçu - SP</p>
+            <p>🛍️ Roupas, calçados e acessórios para toda a família.</p>
+        </div>
+        <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 2rem;">
+            Siga nossa loja no Instagram: <a href="https://www.instagram.com/cipocity" target="_blank" class="instagram-link">@cipocity</a>
+        </p>
+    </footer>
+
+    <div id="janelaChat" class="modal-chat">
+        <div class="modal-header">
+            <span>🤖 Atendimento Virtual - Cipó City</span>
+            <button class="btn-fechar-chat" onclick="toggleChat()">&times;</button>
+        </div>
+        <iframe src="https://typebot.co/cipo-city-vazfoxu" allow="geolocation; microphone; camera"></iframe>
+    </div>
+
+    <script>
+        // Controla a abertura e fechamento do Menu Hambúrguer Lateral
+        function toggleMenu() {
+            const hamburger = document.querySelector('.menu-hamburger');
+            const menuNavegacao = document.getElementById('menuNavegacao');
+            
+            hamburger.classList.toggle('active');
+            menuNavegacao.classList.toggle('open');
+        }
+
+        // Controla a abertura e fechamento da Janela do Typebot
+        function toggleChat() {
+            var chat = document.getElementById("janelaChat");
+            const hamburger = document.querySelector('.menu-hamburger');
+            const menuNavegacao = document.getElementById('menuNavegacao');
+
+            // Se o menu mobile estiver aberto, fecha ele ao abrir o chat
+            if(menuNavegacao.classList.contains('open')) {
+                hamburger.classList.remove('active');
+                menuNavegacao.classList.remove('open');
+            }
+
+            if (chat.style.display === "flex") {
+                chat.style.display = "none";
+                document.body.style.overflow = "auto"; // Ativa o scroll da página novamente
+            } else {
+                chat.style.display = "flex";
+                document.body.style.overflow = "hidden"; // Desativa o scroll da página por trás do chat
+            }
+        }
+    </script>
+
+</body>
+</html>
